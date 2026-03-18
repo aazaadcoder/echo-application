@@ -1,23 +1,18 @@
-import { add } from "@workspace/math/add"
-import { Button } from "@workspace/ui/components/button"
-import { Input } from "@workspace/ui/components/input"
+"use client"
+import { useMutation, useQuery } from "convex/react"
+import { api } from "@workspace/backend/_generated/api"
+import { Button } from "@workspace/ui/components/button";
+
 
 export default function Page() {
+  const users = useQuery(api.users.getMany);
+  const addUser = useMutation(api.users.add);
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">apps/web</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="text-muted-foreground font-mono text-xs">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-        <div>{add(2, 3)}</div>
-        <Input/>
-      </div>
+    <div className="flex flex-col items-center justify-center min-h-svh">
+      <p>apps/web</p>
+      <Button onClick={() => addUser()} >Add User</Button>
+      {JSON.stringify(users, null, 2)}
     </div>
   )
 }
