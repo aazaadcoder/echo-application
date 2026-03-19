@@ -24,6 +24,8 @@ export const add = mutation({
         if(!orgId){
             throw Error("Organization Id Required");
         }
+
+        throw Error("Tracking Error");
         const userId = await ctx.db.insert("users", { name: "Sakshi" });
         return userId;
     }
