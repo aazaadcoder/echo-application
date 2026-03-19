@@ -4,6 +4,7 @@ import "@workspace/ui/globals.css"
 import { Providers } from "@/components/providers"
 import { cn } from "@workspace/ui/lib/utils";
 import { ClerkProvider } from "@clerk/nextjs";
+import { AuthGuard } from "./modules/auth/ui/components/auth-guard";
 
 const fontSans = Geist({
   subsets: ["latin"],
@@ -28,7 +29,9 @@ export default function RootLayout({
     >
       <body>
         <ClerkProvider>
-          <Providers>{children}</Providers>
+          <Providers>
+              {children}
+          </Providers>
         </ClerkProvider>
       </body>
     </html>
