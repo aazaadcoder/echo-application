@@ -16,7 +16,7 @@ export default function Page() {
           <UserButton/>
           <OrganizationSwitcher hidePersonal/>
           <Button onClick={() => addUser()} >Add User</Button>
-          {JSON.stringify(users, null, 2)}
+          {/* {JSON.stringify(users, null, 2)} */}
         </div>
     
 
