@@ -109,6 +109,10 @@ export const DashboardSidebar = () => {
                                     <SidebarMenuButton
                                         asChild
                                         isActive={isActive(item.url)}
+                                        className={cn(
+                                            isActive(item.url) &&
+                                            "!bg-linear-to-b !from-sidebar-primary !to-[#0b63f3] !text-sidebar-accent-foreground hover:!to-[#0b63f3]/90"
+                                        )}
                                         tooltip={item.title}
                                     >
                                         <Link href={item.url}>
@@ -134,6 +138,10 @@ export const DashboardSidebar = () => {
                                     <SidebarMenuButton
                                         asChild
                                         isActive={isActive(item.url)}
+                                        className={cn(
+                                            isActive(item.url) &&
+                                            "!bg-linear-to-b !from-sidebar-primary !to-[#0b63f3] !text-sidebar-accent-foreground hover:!to-[#0b63f3]/90"
+                                        )}
                                         tooltip={item.title}
                                     >
                                         <Link href={item.url}>
@@ -158,6 +166,10 @@ export const DashboardSidebar = () => {
                                     <SidebarMenuButton
                                         asChild
                                         isActive={isActive(item.url)}
+                                        className={cn(
+                                            isActive(item.url) &&
+                                            "!bg-linear-to-b !from-sidebar-primary !to-[#0b63f3] !text-sidebar-accent-foreground hover:!to-[#0b63f3]/90"
+                                        )}
                                         tooltip={item.title}
                                     >
                                         <Link href={item.url}>
@@ -175,17 +187,17 @@ export const DashboardSidebar = () => {
             <SidebarFooter>
                 <SidebarMenu>
                     <SidebarMenuItem>
-                        <UserButton 
-                        showName
-                        appearance={{
-                            elements:{
-                                rootBox : "w-full! h-8!",
-                                userButtonTrigger: "w-full! p-2! hover:bg-sidebar-accent! hover:text-sidebar-accent-foreground! group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!",
-                                userButtonBox: "w-full! flex-row-reverse! justify-end! gap-2! group-data-[collapsible=icon]:justify-center text-sidebar-foreground!",
-                                userButtonOuterIdentifier: "pl-0! group-data-[collapsible=icon]:hidden!",
-                                avatarBox : "size-4!"
-                            }
-                        }}
+                        <UserButton
+                            showName
+                            appearance={{
+                                elements: {
+                                    rootBox: "w-full! h-8!",
+                                    userButtonTrigger: "w-full! p-2! hover:bg-sidebar-accent! hover:text-sidebar-accent-foreground! group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!",
+                                    userButtonBox: "w-full! flex-row-reverse! justify-end! gap-2! group-data-[collapsible=icon]:justify-center text-sidebar-foreground!",
+                                    userButtonOuterIdentifier: "pl-0! group-data-[collapsible=icon]:hidden!",
+                                    avatarBox: "size-4!"
+                                }
+                            }}
                         />
                     </SidebarMenuItem>
                 </SidebarMenu>
